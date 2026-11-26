@@ -5,7 +5,7 @@
 void myUpdate(GLFWwindow* window, double tDelta);
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
 // Global Variables
-bool spacePressed = false;
+bool bPressed = false;
 bool dPressed = false;
 bool sPressed = false;
 bool aPressed = false;
@@ -53,13 +53,14 @@ int main(void) {
 	// return success :)
 	return 0;
 }
-bool fpEqual(float x, float y) {
+bool fpEqual(float x, float y, float diff = 0.000001f) {
+
 	float absDifference = fabs(x - y);
-	if (absDifference < 10)
+	if (absDifference < diff)
 		return true;
 	else
 		return false;
-}
+} 
 void myUpdate(GLFWwindow* window, double tDelta) {
 	const float pi = 3.141593f;
 	static glm::vec2 playerVelocity = glm::vec2(0.0f, 0.0f);
@@ -74,17 +75,32 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			playerVelocity.x = 0.0f;
 			playerVelocity.y = 0.0f;
 			player->position.y += 1.0f * (float)tDelta;
+		
 		}
 		if (dPressed) {
 			playerVelocity.x = 0.0f;
 				playerVelocity.y = -0.5f;
 				player->position.x += 1.0f * (float)tDelta;
+				if (fpEqual(glm::degrees(player->orientation), 180.0f, 10.0f)) {
 
+					player->orientation += 30.0f * (pi / 270.0f) * (float)tDelta;
+				}
+				else {
+					player->orientation += -30.0f * (pi / 180.0f) * (float)tDelta;
+				}
 		}
 		if (aPressed) {
 			playerVelocity.x = 0.0f;
 			playerVelocity.y = -0.5f;
 			player->position.x -= 1.0f * (float)tDelta;
+			if (fpEqual(glm::degrees(player->orientation), 90.0f, 10.0f)) {
+
+				player->orientation += 30.0f * (pi / 180.0f) * (float)tDelta;
+			}
+			else {
+				player->orientation += 30.0f * (pi / 180.0f) * (float)tDelta;
+			}
+
 		
 		}
 
@@ -92,10 +108,7 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			playerVelocity.x = 0.0f;
 			playerVelocity.y = 0.0f;
 			player->position.y -= 1.0f * (float)tDelta;
-			if (!fpEqual(player->orientation, 180.0f)) {
-				
-				player->orientation += 45.0f * (pi / 180.0f) * (float)tDelta; 
-			}
+			
 			
 		}
 		if (vPressed) {
@@ -111,7 +124,7 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 
 
 			glm::vec2(0.0f, -1.0f);
-			if (spacePressed) {
+			if (bPressed) {
 				f += glm::vec2(0.0f, 2.0f);
 			}
 
@@ -120,6 +133,8 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			playerVelocity = playerVelocity + a * (float)tDelta;
 			player->position = player->position + playerVelocity * (float)tDelta;
 		}
+
+
 		if (player->position.y < -6.0f) {
 			player->position.y = 5.5f;
 		}
@@ -131,6 +146,10 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 		}
 		if (player->position.x < -6.0f) {
 			player->position.x = 5.5f;
+		}
+
+		if (glm::degrees(player->orientation) >= 360.0f) {
+			player->orientation -= 2.0f * pi;
 		}
 	}
 }
@@ -146,8 +165,8 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			// If escape is pressed tell GLFW we want to close the window(and quit)
 			glfwSetWindowShouldClose(window, true);
 			break;
-		case GLFW_KEY_SPACE:
-			spacePressed = true;
+		case GLFW_KEY_B:
+			bPressed = true;
 			break;
 		case GLFW_KEY_W:
 			wPressed = true;
@@ -174,8 +193,8 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			// If escape is pressed tell GLFW we want to close the window(and quit)
 			glfwSetWindowShouldClose(window, true);
 			break;
-		case GLFW_KEY_SPACE:
-			spacePressed = false;
+		case GLFW_KEY_B:
+			bPressed = false;
 			break;
 		case GLFW_KEY_W:
 			wPressed = false;

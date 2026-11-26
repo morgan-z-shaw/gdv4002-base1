@@ -1,0 +1,9 @@
+tasks 
+- left and right movement without down spin - left and right movement without a - Y code but the X is slower 
+- lock on angle - each 90 degrees locks the spin for a moment,
+- paint assets (bullets, more enemies, other objects)
+- enemy movement/spawn
+- enemy damage + player lives 
+- retry - if button press - restart 
+- bullet firing
+- bullet damage

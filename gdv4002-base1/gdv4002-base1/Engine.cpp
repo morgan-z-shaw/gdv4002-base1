@@ -602,7 +602,11 @@ void defaultRenderScene()
 	//ImGui::Text("Max fps: %.0f", gameClock->maximumFPS());
 
 	ImGui::Text("Average spf: %f", gameClock->averageSPF() / 1000.0f);
-
+	
+	GameObject2D* player = getObject("player");
+	if (player != nullptr) {
+		ImGui::Text("Orientation: %f", glm::degrees(player->orientation));
+	}
 
 	//cout << "max SPF = " << (frameCounter->altMaximumSPF() /*/ 1000.0*/) << endl;
 	//cout << "min SPF = " << (frameCounter->altMinimumSPF() /*/ 1000.0*/) << endl;
