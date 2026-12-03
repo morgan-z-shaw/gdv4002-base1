@@ -36,7 +36,7 @@ int main(void) {
 	
 	addObject("enemy_danger", glm::vec2(2.0f, 2.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\black_hole.png");
 
-	addObject("enemy_basic", glm::vec2(3.0f, 3.0f), glm::radians(5.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\asteroid_small.png");
+	addObject("enemy_basic", glm::vec2(3.0f, 3.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\asteroid_small.png");
 	setUpdateFunction(myUpdate);
 	setKeyboardHandler(myKeyboardHandler); 
 		const float pi = 3.141593f;
