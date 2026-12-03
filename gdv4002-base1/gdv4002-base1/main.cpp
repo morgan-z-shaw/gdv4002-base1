@@ -11,6 +11,7 @@ bool sPressed = false;
 bool aPressed = false;
 bool wPressed = false;
 bool vPressed = false;
+bool uPressed = false;
 int main(void) {
 
 	// Initialise the engine (create window, setup OpenGL backend)
@@ -28,11 +29,14 @@ int main(void) {
 	//
 	glEnable(GL_BLEND);
 	glBlendFunc(GL_SRC_ALPHA, GL_ONE_MINUS_SRC_ALPHA);
-
+	glDepthFunc(GL_ALWAYS);
 
 	
 	addObject("player", glm::vec2(0.0f, 0.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\player1_ship.png");
 	
+	addObject("enemy_danger", glm::vec2(2.0f, 2.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\black_hole.png");
+
+	addObject("enemy_basic", glm::vec2(3.0f, 3.0f), glm::radians(5.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\asteroid_small.png");
 	setUpdateFunction(myUpdate);
 	setKeyboardHandler(myKeyboardHandler); 
 		const float pi = 3.141593f;
@@ -61,17 +65,19 @@ bool fpEqual(float x, float y, float diff = 0.000001f) {
 	else
 		return false;
 } 
+
+
 void myUpdate(GLFWwindow* window, double tDelta) {
 	const float pi = 3.141593f;
 	static glm::vec2 playerVelocity = glm::vec2(0.0f, 0.0f);
 	static float playerMass = 1.0f;
 	const float thrust = 2.0f;
 
+
 	GameObject2D* player = getObject("player");
 	if (player != nullptr) {
 
-		if (wPressed) {
-
+		if (uPressed) {
 			playerVelocity.x = 0.0f;
 			playerVelocity.y = 0.0f;
 			player->position.y += 1.0f * (float)tDelta;
@@ -83,10 +89,10 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 				player->position.x += 1.0f * (float)tDelta;
 				if (fpEqual(glm::degrees(player->orientation), 180.0f, 10.0f)) {
 
-					player->orientation += 30.0f * (pi / 270.0f) * (float)tDelta;
+					player->orientation += -90.0f * (pi / 180.0f) * (float)tDelta;
 				}
 				else {
-					player->orientation += -30.0f * (pi / 180.0f) * (float)tDelta;
+					player->orientation += -90.0f * (pi / 180.0f) * (float)tDelta;
 				}
 		}
 		if (aPressed) {
@@ -95,14 +101,32 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			player->position.x -= 1.0f * (float)tDelta;
 			if (fpEqual(glm::degrees(player->orientation), 90.0f, 10.0f)) {
 
-				player->orientation += 30.0f * (pi / 180.0f) * (float)tDelta;
+				player->orientation += 90.0f * (pi / 180.0f) * (float)tDelta;
 			}
 			else {
-				player->orientation += 30.0f * (pi / 180.0f) * (float)tDelta;
+				player->orientation += 90.0f * (pi / 180.0f) * (float)tDelta;
 			}
-
-		
 		}
+			if (wPressed) {
+				//playerVelocity.x = 0.0f;
+				playerVelocity.y = 0.0f;
+				///player->position.x -= 1.0f * (float)tDelta;
+				struct Vec2 { float x, y; };
+				Vec2 position{ 2.0f, 1.0f };
+
+				float vx = cosf(player->orientation);
+				float vy = sinf(player->orientation);
+
+				Vec2 playerVelocity{ vx, vy }; // units per second
+			
+				player->position.x += playerVelocity.x * tDelta;
+				player->position.y += playerVelocity.y * tDelta;
+		
+
+
+				}
+		
+		
 
 		if (sPressed) {
 			playerVelocity.x = 0.0f;
@@ -151,6 +175,10 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 		if (glm::degrees(player->orientation) >= 360.0f) {
 			player->orientation -= 2.0f * pi;
 		}
+
+		if (glm::degrees(player->orientation) <= -360.0f) {
+			player->orientation += 2.0f * pi;
+		}
 	}
 }
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods) //NEW START
@@ -183,6 +211,9 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 		case GLFW_KEY_V:
 			vPressed = true;
 			break;
+		case GLFW_KEY_U:
+			uPressed = true;
+			break;
 		}
 	}
 	// If not pressed, check the key has just been released
@@ -210,6 +241,9 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			break;
 		case GLFW_KEY_O:
 			vPressed = false;
+			break;
+		case GLFW_KEY_U:
+			uPressed = false;
 			break;
 			
 		}

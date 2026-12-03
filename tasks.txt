@@ -1,9 +1,13 @@
 tasks 
-- left and right movement without down spin - left and right movement without a - Y code but the X is slower 
-- lock on angle - each 90 degrees locks the spin for a moment,
-- paint assets (bullets, more enemies, other objects)
+aa- paint assets (bullets, more enemies, other objects) ------------------------------ resize the new objects in gimp
 - enemy movement/spawn
 - enemy damage + player lives 
 - retry - if button press - restart 
 - bullet firing
 - bullet damage
+potential 
+- alien - rotating enemy that goes around the player - can be killed by other enemies  
+- planet - tougher enemy 
+- black hole - slow, unkillable, insta kill - sucks in the player
+probably not - kills everything 
+- pirate - copy of the player's ship but a hostile version that can be killed by other enemies 
