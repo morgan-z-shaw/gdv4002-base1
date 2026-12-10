@@ -12,6 +12,7 @@ bool aPressed = false;
 bool wPressed = false;
 bool vPressed = false;
 bool uPressed = false;
+bool rPressed = false;
 int main(void) {
 
 	// Initialise the engine (create window, setup OpenGL backend)
@@ -34,9 +35,16 @@ int main(void) {
 	
 	addObject("player", glm::vec2(0.0f, 0.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\player1_ship.png");
 	
-	addObject("enemy_danger", glm::vec2(2.0f, 2.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\black_hole.png");
+	addObject("enemy_danger", glm::vec2(2.0f, 2.0f), glm::radians(0.0f), glm::vec2(1.5f, 1.5f), "Resources\\textures\\black_hole.png");
 
 	addObject("enemy_basic", glm::vec2(3.0f, 3.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\asteroid_small.png");
+
+	addObject("enemy_large", glm::vec2(1.0f, .0f), glm::radians(0.0f), glm::vec2(0.8f, 0.8f), "Resources\\textures\\asteroid_large.png");
+
+
+	addObject("enemy_planet", glm::vec2(-1.0f, -1.0f), glm::radians(0.0f), glm::vec2(1.0f, 1.0f), "Resources\\textures\\rare_enemy_planet.png");
+	
+	
 	setUpdateFunction(myUpdate);
 	setKeyboardHandler(myKeyboardHandler); 
 		const float pi = 3.141593f;
@@ -72,7 +80,18 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 	static glm::vec2 playerVelocity = glm::vec2(0.0f, 0.0f);
 	static float playerMass = 1.0f;
 	const float thrust = 2.0f;
+		static glm::vec2 enemy_planetVelocity = glm::vec2(0.0f, 0.0f);
+		static float enemy_planetMass = 1.0f;
+		
+		GameObject2D* enemy_planet = getObject("enemy_planet");
+		if (enemy_planet != nullptr) {
+			glm::vec2 f = glm::vec2(0.0f, 0.0f);
 
+			f += glm::vec2(0.0f, -1.0f);
+			glm::vec2 a = f / enemy_planetMass;
+			enemy_planetVelocity = enemy_planetVelocity + a * (float)tDelta;
+			enemy_planet->position = enemy_planet->position + enemy_planetVelocity * (float)tDelta;
+		}
 
 	GameObject2D* player = getObject("player");
 	if (player != nullptr) {
@@ -121,7 +140,7 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			
 				player->position.x += playerVelocity.x * tDelta;
 				player->position.y += playerVelocity.y * tDelta;
-		
+	
 
 
 				}
@@ -151,6 +170,10 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			if (bPressed) {
 				f += glm::vec2(0.0f, 2.0f);
 			}
+			if (rPressed) {
+			
+					}
+			
 
 			// 1. accumulate forces
 			glm::vec2 a = f / playerMass;
@@ -213,6 +236,9 @@ void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, in
 			break;
 		case GLFW_KEY_U:
 			uPressed = true;
+			break;
+		case GLFW_KEY_R:
+			rPressed = true;
 			break;
 		}
 	}

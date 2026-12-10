@@ -6,8 +6,8 @@ aa- paint assets (bullets, more enemies, other objects) ------------------------
 - bullet firing
 - bullet damage
 potential 
-- alien - rotating enemy that goes around the player - can be killed by other enemies  
 - planet - tougher enemy 
 - black hole - slow, unkillable, insta kill - sucks in the player
 probably not - kills everything 
-- pirate - copy of the player's ship but a hostile version that can be killed by other enemies 
+
+- make the enemy gravity random - rand function / random header 
