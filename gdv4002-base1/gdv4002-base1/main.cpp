@@ -1,6 +1,9 @@
 #include "Engine.h"
 #include <math.h>
-
+#include <iostream>
+#include <cstdlib>
+#include <ctime>
+using namespace std;
 // Function prototypes
 void myUpdate(GLFWwindow* window, double tDelta);
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods);
@@ -13,7 +16,17 @@ bool wPressed = false;
 bool vPressed = false;
 bool uPressed = false;
 bool rPressed = false;
+
 int main(void) {
+	
+	srand(static_cast<unsigned int>(time(nullptr)));
+
+	int min = 0;
+	int max = 100;
+
+	// Generate a number between 0 and 50
+	
+
 
 	// Initialise the engine (create window, setup OpenGL backend)
 	int initResult = engineInit("GDV4002 - Applied Maths for Games", 1024, 1024, 10.0f);
@@ -35,15 +48,12 @@ int main(void) {
 	
 	addObject("player", glm::vec2(0.0f, 0.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\player1_ship.png");
 	
-	addObject("enemy_danger", glm::vec2(2.0f, 2.0f), glm::radians(0.0f), glm::vec2(1.5f, 1.5f), "Resources\\textures\\black_hole.png");
-
-	addObject("enemy_basic", glm::vec2(3.0f, 3.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\asteroid_small.png");
-
-	addObject("enemy_large", glm::vec2(1.0f, .0f), glm::radians(0.0f), glm::vec2(0.8f, 0.8f), "Resources\\textures\\asteroid_large.png");
-
-
-	addObject("enemy_planet", glm::vec2(-1.0f, -1.0f), glm::radians(0.0f), glm::vec2(1.0f, 1.0f), "Resources\\textures\\rare_enemy_planet.png");
 	
+
+
+
+
+
 	
 	setUpdateFunction(myUpdate);
 	setKeyboardHandler(myKeyboardHandler); 
@@ -80,18 +90,10 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 	static glm::vec2 playerVelocity = glm::vec2(0.0f, 0.0f);
 	static float playerMass = 1.0f;
 	const float thrust = 2.0f;
-		static glm::vec2 enemy_planetVelocity = glm::vec2(0.0f, 0.0f);
-		static float enemy_planetMass = 1.0f;
-		
-		GameObject2D* enemy_planet = getObject("enemy_planet");
-		if (enemy_planet != nullptr) {
-			glm::vec2 f = glm::vec2(0.0f, 0.0f);
-
-			f += glm::vec2(0.0f, -1.0f);
-			glm::vec2 a = f / enemy_planetMass;
-			enemy_planetVelocity = enemy_planetVelocity + a * (float)tDelta;
-			enemy_planet->position = enemy_planet->position + enemy_planetVelocity * (float)tDelta;
-		}
+		static glm::vec2 enemy_Velocity = glm::vec2(0.0f, 0.0f);
+		static float enemy_Mass = 1.0f;
+		static glm::vec2 enemy_holeVelocity = glm::vec2(0.0f, 0.0f);
+		static float enemy_holeMass = 0.5f;
 
 	GameObject2D* player = getObject("player");
 	if (player != nullptr) {
@@ -203,6 +205,90 @@ void myUpdate(GLFWwindow* window, double tDelta) {
 			player->orientation += 2.0f * pi;
 		}
 	}
+	int min = 0;
+	int max = 100;
+	int num = rand() % (max - min + 1) + min;
+
+	cout << num << endl;
+
+	if (num == 100) {
+		addObject("enemy_danger", glm::vec2(2.0f, 2.0f), glm::radians(0.0f), glm::vec2(1.5f, 1.5f), "Resources\\textures\\black_hole.png");
+	}
+
+	if (num <= 50) {
+		addObject("enemy_basic", glm::vec2(3.0f, 3.0f), glm::radians(0.0f), glm::vec2(0.4f, 0.4f), "Resources\\textures\\asteroid_small.png");
+	}
+
+	if (num >= 51 && num < 90) {
+		addObject("enemy_large", glm::vec2(1.0f, .0f), glm::radians(0.0f), glm::vec2(0.8f, 0.8f), "Resources\\textures\\asteroid_large.png");
+	}
+	if (num >= 91 && num < 99) {
+		addObject("enemy_planet", glm::vec2(-1.0f, -1.0f), glm::radians(0.0f), glm::vec2(1.0f, 1.0f), "Resources\\textures\\rare_enemy_planet.png");
+	}
+
+	GameObjectCollection enemies = getObjectCollection("enemy_planet");
+
+	for (int i = 0; i < enemies.count; i++) {
+
+		GameObject2D* enemy_planet = enemies[i];
+	}
+
+
+	{
+	if (enemy_planet != nullptr) {
+		glm::vec2 f = glm::vec2(0.0f, 0.0f);
+		
+
+	
+
+		f += glm::vec2(0.0f, -1.0f);
+		glm::vec2 a = f / enemy_Mass;
+		enemy_Velocity = enemy_Velocity + a * (float)tDelta;
+		enemy_planet->position = enemy_planet->position + enemy_Velocity * (float)tDelta;
+		if (enemy_planet->position.y < -6.0f) {
+			deleteObject(enemy_planet);
+			//delete(enemy_planet);
+		}
+		if (enemy_planet->position.y > 6.0f) {
+			deleteObject(enemy_planet);
+		}
+		if (enemy_planet->position.x > 6.0f) {
+			deleteObject(enemy_planet);
+		}
+		if (enemy_planet->position.x < -6.0f) {
+			deleteObject(enemy_planet);
+		}
+	}
+	}
+
+	GameObject2D* enemy_basic = getObject("enemy_basic");
+	if (enemy_basic != nullptr) {
+		glm::vec2 f = glm::vec2(0.0f, 0.0f);
+
+		f += glm::vec2(0.0f, -1.0f);
+		glm::vec2 a = f / enemy_Mass;
+		enemy_Velocity = enemy_Velocity + a * (float)tDelta;
+		enemy_basic->position = enemy_basic->position + enemy_Velocity * (float)tDelta;
+	}
+	GameObject2D* enemy_large = getObject("enemy_large");
+	if (enemy_large != nullptr) {
+		glm::vec2 f = glm::vec2(0.0f, 0.0f);
+
+		f += glm::vec2(0.0f, -1.0f);
+		glm::vec2 a = f / enemy_Mass;
+		enemy_Velocity = enemy_Velocity + a * (float)tDelta;
+		enemy_large->position = enemy_large->position + enemy_Velocity * (float)tDelta;
+	}
+	GameObject2D* enemy_danger = getObject("enemy_danger");
+	if (enemy_danger != nullptr) {
+		glm::vec2 f = glm::vec2(0.0f, 0.0f);
+
+		f += glm::vec2(0.0f, -1.0f);
+		glm::vec2 a = f / enemy_holeMass;
+		enemy_holeVelocity = enemy_holeVelocity + a * (float)tDelta;
+		enemy_danger->position = enemy_danger->position + enemy_holeVelocity * (float)tDelta;
+	}
+
 }
 void myKeyboardHandler(GLFWwindow* window, int key, int scancode, int action, int mods) //NEW START
 {
